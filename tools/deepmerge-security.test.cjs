@@ -68,3 +68,13 @@ test('legacy glob traverses patched minimatch segments in sync and callback APIs
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+test('long wildcard paths compile within the advisory regression budget', () => {
+  const { execFileSync } = require('node:child_process');
+  execFileSync(process.execPath, ['-e', `
+    const { Minimatch } = require('./tools/vendor/minimatch');
+    const pattern = Array(32767).fill('*').join('/');
+    const matcher = new Minimatch(pattern);
+    if (matcher.set.length !== 1) throw new Error('wildcard path was not compiled');
+  `], { cwd: require('node:path').resolve(__dirname, '..'), timeout: 5000 });
+});
