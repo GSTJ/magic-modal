@@ -78,3 +78,19 @@ test('long wildcard paths compile within the advisory regression budget', () => 
     if (matcher.set.length !== 1) throw new Error('wildcard path was not compiled');
   `], { cwd: require('node:path').resolve(__dirname, '..'), timeout: 5000 });
 });
+
+for (const [name, match] of [
+  ['current', require(require('node:module').createRequire(require.resolve('./vendor/minimatch/package.json')).resolve('minimatch'))],
+  ['legacy', require('minimatch')],
+]) {
+  test(`${name} installed matcher ignores an own __proto__ option without poisoning the cache`, () => {
+    const pattern = 'own-proto-key';
+    const file = pattern.toUpperCase();
+    const options = JSON.parse('{"__proto__":{"nocase":true}}');
+    assert.equal(new match.Minimatch(pattern, options).match(file), false);
+    const minimatch = typeof match === 'function' ? match : match.minimatch;
+    assert.equal(minimatch(file, pattern, options), false);
+    assert.equal(minimatch(file, pattern), false);
+    assert.equal(minimatch(file, pattern, {}), false);
+  });
+}
