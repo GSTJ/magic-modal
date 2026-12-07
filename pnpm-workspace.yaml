@@ -13,7 +13,7 @@ overrides:
   "minimatch@<9": "file:tools/vendor/minimatch"
   "node-forge": "1.4.4"
   "systeminformation": "5.33.16"
-  "@hono/node-server": "2.1.5"
+  "@hono/node-server": "2.1.11"
   "body-parser": "2.4.0"
   "minimatch@>=9": "11.0.10"
   # glob 7 has no fixed release for GHSA-c6wh-w8c3-cv3g, so its consumers get
