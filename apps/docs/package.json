@@ -23,7 +23,7 @@
     "fumadocs-mdx": "15.6.4",
     "fumadocs-typescript": "5.6.2",
     "fumadocs-ui": "npm:@fumadocs/base-ui@16.19.7",
-    "gsap": "3.15.0",
+    "gsap": "3.15.1",
     "lucide-react": "^1.25.0",
     "magic-docs": "1.0.5",
     "magic-modal": "workspace:*",
