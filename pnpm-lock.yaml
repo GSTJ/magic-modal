@@ -483,7 +483,7 @@ importers:
         version: 19.3.0
       bunchee:
         specifier: ^7.0.0
-        version: 7.0.2(typescript@5.9.3)
+        version: 7.1.0(typescript@5.9.3)
       conventional-changelog:
         specifier: ^8.1.0
         version: 8.1.3
@@ -595,7 +595,7 @@ importers:
     devDependencies:
       bunchee:
         specifier: ^7.0.0
-        version: 7.0.2(typescript@5.9.3)
+        version: 7.1.0(typescript@5.9.3)
       magic-oxfmt-config:
         specifier: ^1.2.0
         version: 1.2.5(oxfmt@0.71.0)
@@ -4980,8 +4980,8 @@ packages:
   buffer@5.7.1:
     resolution: {integrity: sha512-EHcyIPBQ4BSGlvjB16k5KgAJ27CIsHY/2JBmCRReo48y9rQ3MaUzWX3KVlBa4U7MyX02HdVj0K7C3WaB3ju7FQ==}
 
-  bunchee@7.0.2:
-    resolution: {integrity: sha512-FVnDySjTeTD5SYrI+J8dTriQiGi+4kP7JfZ1u9Jsc1zs5M/sIWdIQPk79WD4t5U3Kn7qVn6s/khNBK1/mXUQGg==}
+  bunchee@7.1.0:
+    resolution: {integrity: sha512-9LatyCok+Ed7RpTOT9gus7eL+6E5gW+MLUE/sJLRV8eQnQMjNSr83qtkpmQpPMpEsSgtlGGRZjLs5gwGMk98EA==}
     engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
@@ -14089,7 +14089,7 @@ snapshots:
       base64-js: 1.5.1
       ieee754: 1.2.1
 
-  bunchee@7.0.2(typescript@5.9.3):
+  bunchee@7.1.0(typescript@5.9.3):
     dependencies:
       '@rollup/plugin-commonjs': 29.0.3(rollup@4.65.0)
       '@rollup/plugin-json': 6.1.0(rollup@4.65.0)
