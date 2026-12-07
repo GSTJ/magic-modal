@@ -129,10 +129,7 @@ export const runWebAnimation = (
     },
     // `Animation.finished` rejects with an AbortError when something cancels
     // it, which is a normal outcome here: an exit interrupts an enter.
-    finished: animation.finished.then(
-      () => {},
-      () => {},
-    ),
+    finished: animation.finished.then(() => {}).catch(() => {}),
   };
 };
 

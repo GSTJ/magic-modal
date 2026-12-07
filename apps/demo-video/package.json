@@ -16,18 +16,18 @@
     "render:poster": "remotion still MagicModalSocial ../../media/magic-modal-social.png"
   },
   "dependencies": {
-    "@remotion/cli": "4.0.533",
-    "@remotion/fonts": "4.0.533",
+    "@remotion/cli": "4.0.545",
+    "@remotion/fonts": "4.0.545",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "remotion": "4.0.533",
+    "remotion": "4.0.545",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
     "magic-oxfmt-config": "^1.2.0",
     "magic-tsconfig": "^1.2.0",
-    "oxfmt": "0.71.0",
+    "oxfmt": "0.79.0",
     "typescript": "^5.7.2"
   }
 }

@@ -13,7 +13,7 @@ overrides:
   "minimatch@<9": "file:tools/vendor/minimatch"
   "node-forge": "1.4.4"
   "systeminformation": "5.33.16"
-  "@hono/node-server": "2.1.5"
+  "@hono/node-server": "2.1.11"
   "body-parser": "2.4.0"
   "minimatch@>=9": "11.0.10"
   # glob 7 has no fixed release for GHSA-c6wh-w8c3-cv3g, so its consumers get
@@ -36,8 +36,8 @@ overrides:
   "brace-expansion": "^5.0.12"
   "decode-uri-component": "0.5.1"
   "fast-uri": "3.1.9"
-  "ip-address": "10.7.4"
-  "hono": "4.13.11"
+  "ip-address": "10.7.6"
+  "hono": "4.13.20"
   "js-yaml@3.15.0": "5.4.2"
   "js-yaml@4.3.0": "4.3.2"
   "nanoid@3.3.16": "3.3.20"
@@ -56,7 +56,7 @@ overrides:
   "sharp": "^0.35.5"
   # Advisories published 2026-10 that block `pnpm audit`. All reach us through
   # dev tooling (shadcn, oxfmt, release-it, expo, serve), not the shipped package.
-  "basic-ftp": "6.2.4"
+  "basic-ftp": "6.2.6"
   "source-map-js": "^1.2.2"
   "proxy-addr": "^2.0.8"
   "compression": "^1.8.2"
