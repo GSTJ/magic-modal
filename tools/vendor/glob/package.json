@@ -1,0 +1,9 @@
+{
+  "name": "@magic-modal/glob-compat",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.cjs",
+  "dependencies": {
+    "glob": "14.0.6"
+  }
+}

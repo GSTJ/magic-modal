@@ -16,9 +16,12 @@ overrides:
   "@hono/node-server": "2.1.5"
   "body-parser": "2.4.0"
   "minimatch@>=9": "11.0.10"
+  # glob 7 has no fixed release for GHSA-c6wh-w8c3-cv3g, so its consumers get
+  # a glob 7 shaped adapter over the patched glob 14 (see tools/vendor/glob).
+  "glob@<9": "file:tools/vendor/glob"
   "glob@>=9": "14.0.6"
-  "cross-spawn@<7": "6.0.7"
-  "cross-spawn@>=7": "7.1.0"
+  "cross-spawn@<7": "6.0.10"
+  "cross-spawn@>=7": "7.1.2"
   "zod": "4.6.7"
   "deepmerge": "file:tools/vendor/deepmerge"
   "metro": "^0.83.8"
@@ -87,9 +90,9 @@ minimumReleaseAgeExclude:
   - "ws@8.23.0"
   - "node-forge@1.4.4"
   - "terser@5.51.3"
-  # Windows argument escaping fix (GHSA-ghv9-86vm-4v8m). Remove after 2026-12-13.
-  - "cross-spawn@6.0.7"
-  - "cross-spawn@7.1.0"
+  # Windows command injection fix (GHSA-w3gc-668g-rf8f). Remove after 2026-12-13.
+  - "cross-spawn@6.0.10"
+  - "cross-spawn@7.1.2"
   # Fixes GHSA-r4jh-29pc-gfqr and GHSA-5pm8-86m8-9m6r. Remove after 2026-11-27.
   - "basic-ftp@6.2.4"
   # Exact Expo 55.0.32 dependency closure required by expo-doctor.
