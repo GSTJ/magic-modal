@@ -4,6 +4,7 @@ const { createRequire } = require("node:module");
 const { tmpdir } = require("node:os");
 const { join } = require("node:path");
 const { test } = require("node:test");
+const { promisify } = require("node:util");
 
 function dependencyFrom(manifest, ...dependencies) {
   return dependencies.reduce(
@@ -25,13 +26,13 @@ function assertPatched(version, minimum) {
 const spawnConsumers = [
   {
     name: "shx",
-    minimum: "6.0.7",
+    minimum: "6.0.10",
     manifest: "../packages/modal/package.json",
     dependencies: ["shx/package.json", "shelljs", "execa"],
   },
   {
     name: "shadcn registry",
-    minimum: "7.1.0",
+    minimum: "7.1.2",
     manifest: "../package.json",
     dependencies: ["shadcn", "@shadcn/registry", "execa"],
   },
@@ -76,5 +77,46 @@ for (const consumer of ["@expo/config", "@expo/fingerprint"]) {
       "main.js",
       "main.spec.js",
     ]);
+  });
+}
+
+const legacyGlobConsumers = [
+  { name: "react-native", dependencies: ["react-native/package.json"] },
+  {
+    name: "test-exclude",
+    dependencies: [
+      "jest/package.json",
+      "@jest/core/package.json",
+      "@jest/reporters/package.json",
+      "babel-plugin-istanbul/package.json",
+      "test-exclude/package.json",
+    ],
+  },
+];
+
+for (const { name, dependencies } of legacyGlobConsumers) {
+  test(`${name} resolves the glob 7 adapter over a patched glob`, async (t) => {
+    const fromConsumer = dependencyFrom("../examples/kitchen-sink/package.json", ...dependencies);
+    assert.equal(fromConsumer("glob/package.json").name, "@magic-modal/glob-compat");
+    const fromAdapter = createRequire(fromConsumer.resolve("glob"));
+    assertPatched(fromAdapter("glob/package.json").version, "14.0.6");
+
+    const glob = fromConsumer("glob");
+    const cwd = mkdtempSync(join(tmpdir(), "modal-tooling-{a,b}-"));
+    t.after(() => rmSync(cwd, { recursive: true, force: true }));
+    for (const file of ["b.js", "a.js", "skip.log"]) {
+      writeFileSync(join(cwd, file), "");
+    }
+
+    // GHSA-c6wh-w8c3-cv3g: an absolute ignore must survive braces in cwd.
+    const options = { cwd, root: cwd, ignore: "/skip.log" };
+    assert.deepEqual(glob.sync("*", options), ["a.js", "b.js"]);
+    assert.deepEqual(await promisify(glob)("*", options), ["a.js", "b.js"]);
+    assert.deepEqual(glob.sync("*.css", { cwd, nonull: true }), ["*.css"]);
+    assert.equal(glob.hasMagic("*.{js,ts}"), true);
+    assert.equal(glob.hasMagic("a{b,c}"), true);
+    assert.equal(glob.hasMagic("plain.js"), false);
+    // Babel's default interop, as used by Jest, must still reach the callable.
+    assert.equal(glob.__esModule, undefined);
   });
 }

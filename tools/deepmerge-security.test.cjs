@@ -1,6 +1,9 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const merge = require('./vendor/deepmerge/cjs.js');
+// Resolve minimatch the way a minimatch 3 consumer does. The hoisted copy can be
+// minimatch 11, since every remaining legacy consumer gets the adapter nested.
+const requireLegacy = require('node:module').createRequire(require.resolve('test-exclude'));
 
 for (const side of ['target', 'source']) {
   test(`preserves the result prototype with a malicious ${side}`, () => {
@@ -35,7 +38,7 @@ test('the installed dependency uses the hardened merge', () => {
   assert.equal(installed(payload, {}).polluted, undefined);
 });
 test('legacy minimatch consumers use the patched matcher', () => {
-  const match = require('minimatch');
+  const match = requireLegacy('minimatch');
   assert.equal(typeof match, 'function');
   assert.equal(match('src/index.js', '**/*.js'), true);
   assert.deepEqual(match.match(['a.js', 'b.ts'], '*.js'), ['a.js']);
@@ -60,7 +63,7 @@ test('legacy glob traverses patched minimatch segments in sync and callback APIs
     assert.deepEqual(glob.sync('*.podspec', { cwd: root, dot: true }), ['.Hidden.podspec', 'Example.podspec']);
     const files = await new Promise((resolve, reject) => glob('**/*.podspec', { cwd: root }, (error, result) => error ? reject(error) : resolve(result)));
     assert.deepEqual(files, ['Example.podspec', 'nested/Other.podspec']);
-    const defaults = require('minimatch').defaults({ dot: true });
+    const defaults = requireLegacy('minimatch').defaults({ dot: true });
     const segment = new defaults.Minimatch('*.podspec').set[0][0];
     assert.equal(segment._glob, '*.podspec');
     assert.deepEqual('.Hidden.podspec'.match(segment), ['.Hidden.podspec']);
@@ -81,7 +84,7 @@ test('long wildcard paths compile within the advisory regression budget', () => 
 
 for (const [name, match] of [
   ['current', require(require('node:module').createRequire(require.resolve('./vendor/minimatch/package.json')).resolve('minimatch'))],
-  ['legacy', require('minimatch')],
+  ['legacy', requireLegacy('minimatch')],
 ]) {
   test(`${name} installed matcher ignores an own __proto__ option without poisoning the cache`, () => {
     const pattern = 'own-proto-key';
