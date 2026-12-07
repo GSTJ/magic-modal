@@ -199,7 +199,7 @@ overrides:
   uuid: ^14.0.0
   postcss: ^8.5.23
   sharp: ^0.35.5
-  basic-ftp: 6.2.4
+  basic-ftp: 6.2.6
   source-map-js: ^1.2.2
   proxy-addr: ^2.0.8
   compression: ^1.8.2
@@ -4920,8 +4920,8 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
-  basic-ftp@6.2.4:
-    resolution: {integrity: sha512-6ACKOQxSlv5xka4i03ujfncNr9qp5yZNK3u0+yUFTAU4HfG5AeztCC9+R1I9dm8oq+1vt4RZ7cIRTBrdHqL2mw==}
+  basic-ftp@6.2.6:
+    resolution: {integrity: sha512-0EjZCaodOz6yiokv2JA1VyKGNdGxULZ+GGlPgG9tm4d+T/bHtX1hUch8CumDneBfpIbiSdn7TaCGwpM+gwsOlw==}
     engines: {node: '>=10.0.0'}
 
   before-after-hook@4.0.0:
@@ -13961,7 +13961,7 @@ snapshots:
 
   baseline-browser-mapping@2.11.39: {}
 
-  basic-ftp@6.2.4: {}
+  basic-ftp@6.2.6: {}
 
   before-after-hook@4.0.0: {}
 
@@ -15510,7 +15510,7 @@ snapshots:
 
   get-uri@8.0.2(supports-color@8.1.1):
     dependencies:
-      basic-ftp: 6.2.4
+      basic-ftp: 6.2.6
       data-uri-to-buffer: 8.0.0
       debug: 4.4.3(supports-color@8.1.1)
     transitivePeerDependencies:

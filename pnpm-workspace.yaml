@@ -56,7 +56,7 @@ overrides:
   "sharp": "^0.35.5"
   # Advisories published 2026-10 that block `pnpm audit`. All reach us through
   # dev tooling (shadcn, oxfmt, release-it, expo, serve), not the shipped package.
-  "basic-ftp": "6.2.4"
+  "basic-ftp": "6.2.6"
   "source-map-js": "^1.2.2"
   "proxy-addr": "^2.0.8"
   "compression": "^1.8.2"
