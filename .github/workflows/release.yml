@@ -482,12 +482,20 @@ jobs:
       github.event_name == 'workflow_dispatch' &&
       inputs.expected_sha != ''
     runs-on: ubuntu-latest
+    # npm trusted publishing (OIDC), no npm token. npm checks the run's OIDC
+    # token against the trusted publisher registered on npmjs.com for each of
+    # magic-modal and react-native-magic-modal: repo GSTJ/magic-modal, workflow
+    # `release.yml`, environment `npm-release`. Every field is matched exactly,
+    # so renaming this file or this environment breaks publishing until both
+    # trusted publishers are updated to match.
     environment: npm-release
     concurrency:
       group: magic-modal-npm-publish
       cancel-in-progress: false
     permissions:
       contents: read
+      # Mints the OIDC token npm trades for a short-lived publish token, and
+      # signs the provenance with it.
       id-token: write
 
     steps:
@@ -503,6 +511,17 @@ jobs:
         with:
           node-version-file: .nvmrc
           registry-url: https://registry.npmjs.org
+
+      # Trusted publishing needs npm 11.5.1, and `npm dist-tag` only learned to
+      # use it in 11.21.0. Whatever npm the Node in .nvmrc bundles, pin one that
+      # does both, so the publish and the dist-tag repair below run on the same
+      # known version. The signature audit further down installs this same
+      # version again under an empty userconfig.
+      - name: 🏗 npm for trusted publishing
+        run: |
+          set -euo pipefail
+          npm install --global npm@11.21.3 --ignore-scripts --no-audit --no-fund
+          [ "$(npm --version)" = '11.21.3' ]
 
       - name: 📥 Download the exact tarballs
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
@@ -558,9 +577,11 @@ jobs:
           NODE
           done
 
+      # No NODE_AUTH_TOKEN. `npm publish` trades the OIDC token itself, and
+      # `--provenance` is what it would do anyway from a public repo; it stays
+      # so the intent is on the page.
       - name: 📦 Publish missing package names
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           VERSION: ${{ needs.release.outputs.version }}
         run: |
           set -euo pipefail
@@ -588,8 +609,8 @@ jobs:
           AUDIT_DIR=$(mktemp -d "$RUNNER_TEMP/magic-modal-provenance.XXXXXX")
           export NPM_CONFIG_USERCONFIG=/dev/null
           export NPM_CONFIG_CACHE="$AUDIT_DIR/npm-cache"
-          npm install --global npm@11.17.0 --registry="$REGISTRY" --ignore-scripts --no-audit --no-fund --prefer-online
-          [ "$(npm --version)" = '11.17.0' ]
+          npm install --global npm@11.21.3 --registry="$REGISTRY" --ignore-scripts --no-audit --no-fund --prefer-online
+          [ "$(npm --version)" = '11.21.3' ]
           cd "$AUDIT_DIR"
           npm init --yes >/dev/null
           npm install --package-lock-only --save-exact --ignore-scripts --legacy-peer-deps \
@@ -605,19 +626,43 @@ jobs:
           node "$GITHUB_WORKSPACE/packages/modal/tools/release-artifacts.mjs" signatures \
             "$RUNNER_TEMP/release-artifacts" package-lock.json npm-signatures.json
 
+      # dist-tags go through the trusted publisher like the publish does (npm
+      # 11.21.0 and up, pinned above). `npm deprecate` does not: npm's trusted
+      # publishing covers publish and dist-tag only, so it still needs a token.
+      # With NPM_TOKEN set it runs as before. Without one the release still
+      # succeeds and the step summary carries the two commands to run by hand,
+      # since the deprecation has to be re-applied to every new version.
       - name: 🏷 Repair dist-tags and compatibility warnings
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           VERSION: ${{ needs.release.outputs.version }}
         run: |
           set -euo pipefail
+          # npm sets the exchanged OIDC token above any .npmrc one for the
+          # dist-tag calls, so a token being present here only matters to
+          # `npm deprecate`.
           npm dist-tag add "magic-modal@$VERSION" latest
           npm dist-tag add "react-native-magic-modal@$VERSION" latest
           # shellcheck disable=SC2016
           MESSAGE='Renamed to `magic-modal`. Existing installs keep working and receive every release. New code should install `magic-modal`: https://github.com/GSTJ/magic-modal'
+          LEGACY='Version 11.0.0 was published by mistake and can'"'"'t be installed because its magic-modal@11.0.0 dependency was unpublished. Install react-native-magic-modal@10 or latest.'
           # Every version, latest included: npm only marks versions that exist, so re-run after each publish.
-          npm deprecate "react-native-magic-modal@<=$VERSION" "$MESSAGE"
-          npm deprecate "react-native-magic-modal@11.0.0" "Version 11.0.0 was published by mistake and can't be installed because its magic-modal@11.0.0 dependency was unpublished. Install react-native-magic-modal@10 or latest."
+          if [ -n "${NODE_AUTH_TOKEN:-}" ]; then
+            npm deprecate "react-native-magic-modal@<=$VERSION" "$MESSAGE"
+            npm deprecate "react-native-magic-modal@11.0.0" "$LEGACY"
+          else
+            echo "::warning::react-native-magic-modal@$VERSION is published but not deprecated yet: npm deprecate cannot use trusted publishing. Run the commands in this job's summary from a logged-in machine."
+            {
+              echo "### Deprecate react-native-magic-modal@$VERSION by hand"
+              echo ""
+              echo "Trusted publishing does not cover \`npm deprecate\`. From a machine logged in to npm:"
+              echo ""
+              echo '```sh'
+              printf 'npm deprecate %q %q\n' "react-native-magic-modal@<=$VERSION" "$MESSAGE"
+              printf 'npm deprecate %q %q\n' "react-native-magic-modal@11.0.0" "$LEGACY"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: ✅ Verify both latest dist-tags
         env:
