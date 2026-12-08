@@ -214,7 +214,7 @@ importers:
     devDependencies:
       magic-codemods:
         specifier: ^1.1.0
-        version: 1.1.6
+        version: 1.1.7
       shadcn:
         specifier: 4.23.0
         version: 4.23.0(supports-color@8.1.1)
@@ -251,7 +251,7 @@ importers:
         version: 1.2.5(oxfmt@0.79.0)
       magic-tsconfig:
         specifier: ^1.2.0
-        version: 1.2.4
+        version: 1.2.5
       oxfmt:
         specifier: 0.79.0
         version: 0.79.0
@@ -289,8 +289,8 @@ importers:
         specifier: ^1.25.0
         version: 1.77.0(@types/react@19.3.0)(react@19.2.0)
       magic-docs:
-        specifier: 1.0.5
-        version: 1.0.5(7a34870fb93bf2deaec1cdc1adee43a4)
+        specifier: 1.0.6
+        version: 1.0.6(7a34870fb93bf2deaec1cdc1adee43a4)
       magic-modal:
         specifier: workspace:*
         version: link:../../packages/modal
@@ -333,7 +333,7 @@ importers:
         version: 3.0.0(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(oxlint@1.94.0)
       magic-tsconfig:
         specifier: ^1.2.0
-        version: 1.2.4
+        version: 1.2.5
       oxfmt:
         specifier: 0.79.0
         version: 0.79.0
@@ -421,7 +421,7 @@ importers:
         version: 1.2.0(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(oxlint@1.75.0)
       magic-tsconfig:
         specifier: ^1.2.0
-        version: 1.2.4
+        version: 1.2.5
       oxfmt:
         specifier: 0.60.0
         version: 0.60.0
@@ -519,7 +519,7 @@ importers:
         version: 3.0.0(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(oxlint@1.94.0)
       magic-tsconfig:
         specifier: ^1.2.0
-        version: 1.2.4
+        version: 1.2.5
       oxfmt:
         specifier: 0.79.0
         version: 0.79.0
@@ -604,7 +604,7 @@ importers:
         version: 3.0.0(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(oxlint@1.94.0)
       magic-tsconfig:
         specifier: ^1.2.0
-        version: 1.2.4
+        version: 1.2.5
       oxfmt:
         specifier: 0.79.0
         version: 0.79.0
@@ -7321,13 +7321,13 @@ packages:
     resolution: {integrity: sha512-Lci/1in+elqZ589PXnfP/iwZXpwQifTM94WJRQwG2tZSdfY7NfB/aUaTARHrohWCgHlXoabeaeXRDOnF5X9JQw==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
-  magic-codemods@1.1.6:
-    resolution: {integrity: sha512-VKxehr24I8YGabylpdvDztWrURkhMZKupdh2Ojfi9ARbq72OxSxw3ed58PT2ihCBA1hxl+2M1F8TDfs0TzZBsw==}
+  magic-codemods@1.1.7:
+    resolution: {integrity: sha512-0xS0qaQO9MHEJFefMWY2qKF1sNeijg0x1cZqhN9ZwIHDtmcC1oTQ7960hM7mJ66JodWkwZkEt/huznLCUD9tuA==}
     engines: {node: '>=22'}
     hasBin: true
 
-  magic-docs@1.0.5:
-    resolution: {integrity: sha512-+FMaOcPlPXeo0Jd8SoN96oM3b7y23wdgcqJmN02LDHRZm2zKLytBOnLFSebQSVdHSIBulKH756/kzVL+d/A/aQ==}
+  magic-docs@1.0.6:
+    resolution: {integrity: sha512-0sgMKAoGVXCq90Lcpf5znBIyaU5kPr7MRJM5yNcnaS9KCzMFYvHXHUPnQarwcmaKedqCHNosGzN75PjDjXKDkQ==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -7381,8 +7381,8 @@ packages:
   magic-string@1.4.5:
     resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
 
-  magic-tsconfig@1.2.4:
-    resolution: {integrity: sha512-wDcuTfxZ5OlA1dW8G8ijcyUxOCuuyXzyf3OcyV/6SPrmydkiDQIYGFgV+/VM2VqIdObdGuyMSzKM/KXJiWKJ0w==}
+  magic-tsconfig@1.2.5:
+    resolution: {integrity: sha512-rJSxzeNXbYVGlZOwaCu16DAqWUKYA6X1zKxE7aJVJ+IMbomd/AhvjuzfmO1ZdDr5GNl58bpyKcD5+G9/oXXO/g==}
 
   make-dir@4.0.0:
     resolution: {integrity: sha512-hXdUTZYIVOt1Ex//jAQi+wTZZpUpwBj/0QsOzqegb3rGMMeJiSEu5xLHnYfBrRV4RH2+OCSOO95Is/7x1WJ4bw==}
@@ -16734,11 +16734,11 @@ snapshots:
 
   macos-release@3.5.1: {}
 
-  magic-codemods@1.1.6:
+  magic-codemods@1.1.7:
     dependencies:
       ts-morph: 28.0.0
 
-  magic-docs@1.0.5(7a34870fb93bf2deaec1cdc1adee43a4):
+  magic-docs@1.0.6(7a34870fb93bf2deaec1cdc1adee43a4):
     dependencies:
       '@types/mdx': 2.0.14
       '@types/react': 19.3.0
@@ -16791,7 +16791,7 @@ snapshots:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  magic-tsconfig@1.2.4: {}
+  magic-tsconfig@1.2.5: {}
 
   make-dir@4.0.0:
     dependencies:

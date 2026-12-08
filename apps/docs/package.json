@@ -25,7 +25,7 @@
     "fumadocs-ui": "npm:@fumadocs/base-ui@16.19.7",
     "gsap": "3.15.1",
     "lucide-react": "^1.25.0",
-    "magic-docs": "1.0.5",
+    "magic-docs": "1.0.6",
     "magic-modal": "workspace:*",
     "next": "16.4.6",
     "react": "19.2.0",
