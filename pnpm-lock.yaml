@@ -168,7 +168,7 @@ overrides:
   terser@5: 5.51.3
   minimatch@<9: file:tools/vendor/minimatch
   node-forge: 1.4.4
-  systeminformation: 5.33.16
+  systeminformation: 5.33.24
   '@hono/node-server': 2.1.11
   body-parser: 2.4.0
   minimatch@>=9: 11.0.10
@@ -9097,8 +9097,8 @@ packages:
   symbol-tree@3.2.4:
     resolution: {integrity: sha512-9QNk5KwDF+Bvz+PyObkmSYjI5ksVUYtjW7AU22r2NKcfLJcXp96hkDWU3+XndOsUb+AQ9QhfzfCT2O+CNWT5Tw==}
 
-  systeminformation@5.33.16:
-    resolution: {integrity: sha512-R+Lh69IJXfJj6bfyH1In5cIR9FTr4hBS39YvlZHZjsK1p9cuELPq7hplZZIb56ZESMMb+DzdKqqE6Iomi01Mvg==}
+  systeminformation@5.33.24:
+    resolution: {integrity: sha512-ZYxVg6y2T+zZI7gDL+vk7otPgZ08vyhElrjOMe1qjCXO/ClwerwVwUHvEaFuTNivhE5WHt56PEgX+IPVVpxMxQ==}
     engines: {node: '>=10.0.0'}
     os: [darwin, linux, win32, freebsd, openbsd, netbsd, sunos, android]
     hasBin: true
@@ -10541,7 +10541,7 @@ snapshots:
       object-treeify: 1.1.33
       open: 8.4.2
       picomatch: 4.0.7
-      systeminformation: 5.33.16
+      systeminformation: 5.33.24
       undici: 8.12.2
       which: 4.0.0
       yocto-spinner: 1.2.2
@@ -19094,7 +19094,7 @@ snapshots:
 
   symbol-tree@3.2.4: {}
 
-  systeminformation@5.33.16: {}
+  systeminformation@5.33.24: {}
 
   tailwindcss@4.3.5: {}
 
