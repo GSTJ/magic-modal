@@ -12,7 +12,7 @@ overrides:
   "terser@5": "5.51.3"
   "minimatch@<9": "file:tools/vendor/minimatch"
   "node-forge": "1.4.4"
-  "systeminformation": "5.33.16"
+  "systeminformation": "5.33.24"
   "@hono/node-server": "2.1.11"
   "body-parser": "2.4.0"
   "minimatch@>=9": "11.0.10"
