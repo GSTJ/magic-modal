@@ -9,7 +9,7 @@ dedupeDirectDeps: true
 overrides:
   "ws@7": "7.5.14"
   "ws@8": "8.23.0"
-  "terser@5": "5.51.3"
+  "terser@5": "5.51.4"
   "minimatch@<9": "file:tools/vendor/minimatch"
   "node-forge": "1.4.4"
   "systeminformation": "5.33.24"
