@@ -52,7 +52,7 @@ jobs:
           REF_NAME: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          printf '%s' "$EXPECTED_SHA" | grep -qE '^[0-9a-f]{40}$'
+          grep -qE '^[0-9a-f]{40}$' <<< "$EXPECTED_SHA"
           [ "$EVENT_SHA" = "$EXPECTED_SHA" ]
           [ "$(git rev-parse HEAD)" = "$EXPECTED_SHA" ]
           VERSION=$(node -p "require('./packages/modal/package.json').version")
@@ -65,7 +65,7 @@ jobs:
           MAIN_VERSION=$(git show origin/main:packages/modal/package.json | node -e 'let text=""; process.stdin.on("data", chunk => text += chunk); process.stdin.on("end", () => console.log(JSON.parse(text).version))')
           [ "$VERSION" = "$MAIN_VERSION" ]
           [ "$(node packages/modal/tools/release-integrity.mjs boundary)" = "$EXPECTED_SHA" ]
-          git log -1 --pretty=%s | grep -qE "^chore\\(release\\): magic modal release v${VERSION//./\\.}( \\(#[0-9]+\\))?$"
+          grep -qE "^chore\\(release\\): magic modal release v${VERSION//./\\.}( \\(#[0-9]+\\))?$" <<< "$(git log -1 --pretty=%s)"
 
       - name: 🏗 Setup PNPM
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
@@ -105,6 +105,8 @@ jobs:
 
       - name: 🔎 Classify the release
         id: state
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node packages/modal/tools/release-integrity.mjs classify
 
       - name: 💤 No package release due
@@ -403,7 +405,7 @@ jobs:
             exit 1
           fi
           SHA=$(jq -r .sha "$RUNNER_TEMP/release-merge.json")
-          printf '%s' "$SHA" | grep -qE '^[0-9a-f]{40}$'
+          grep -qE '^[0-9a-f]{40}$' <<< "$SHA"
           git fetch origin "$SHA"
           [ "$(git show -s --format=%s "$SHA")" = "$TITLE (#$PR)" ]
           [ "$(git show "$SHA:packages/modal/package.json" | node -e 'let text=""; process.stdin.on("data", chunk => text += chunk); process.stdin.on("end", () => console.log(JSON.parse(text).version))')" = "$VERSION" ]
@@ -443,7 +445,7 @@ jobs:
           EXPECTED_SHA: ${{ needs.release-pr.outputs.merged_sha || needs.release.outputs.release_sha }}
         run: |
           set -euo pipefail
-          printf '%s' "$EXPECTED_SHA" | grep -qE '^[0-9a-f]{40}$'
+          grep -qE '^[0-9a-f]{40}$' <<< "$EXPECTED_SHA"
           [ "$(git rev-parse HEAD)" = "$EXPECTED_SHA" ]
           git config core.hooksPath /dev/null
           [ "$(git config --get core.hooksPath)" = "/dev/null" ]
@@ -453,7 +455,7 @@ jobs:
           MAIN_VERSION=$(git show origin/main:packages/modal/package.json | node -e 'let text=""; process.stdin.on("data", chunk => text += chunk); process.stdin.on("end", () => console.log(JSON.parse(text).version))')
           [ "$VERSION" = "$MAIN_VERSION" ]
           [ "$(node packages/modal/tools/release-integrity.mjs boundary)" = "$EXPECTED_SHA" ]
-          git log -1 --pretty=%s | grep -qE "^chore\\(release\\): magic modal release v${VERSION//./\\.}( \\(#[0-9]+\\))?$"
+          grep -qE "^chore\\(release\\): magic modal release v${VERSION//./\\.}( \\(#[0-9]+\\))?$" <<< "$(git log -1 --pretty=%s)"
           node packages/modal/tools/release-integrity.mjs check
 
       - name: ▶️ Dispatch the canonical release ref
@@ -539,8 +541,8 @@ jobs:
         run: |
           set -euo pipefail
           DIR="$RUNNER_TEMP/release-artifacts"
-          printf '%s' "$RELEASE_SHA" | grep -qE '^[0-9a-f]{40}$'
-          printf '%s' "$VERSION" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'
+          grep -qE '^[0-9a-f]{40}$' <<< "$RELEASE_SHA"
+          grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$' <<< "$VERSION"
           [ "$(git rev-parse HEAD)" = "$RELEASE_SHA" ]
           [ "$GITHUB_REF_NAME" = "chore/release-publish-$VERSION" ]
           git fetch origin main --tags

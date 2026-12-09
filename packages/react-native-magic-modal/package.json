@@ -75,8 +75,8 @@
     "magic-oxfmt-config": "^1.2.0",
     "magic-oxlint-config": "^3.0.0",
     "magic-tsconfig": "^1.2.0",
-    "oxfmt": "0.79.0",
-    "oxlint": "1.94.0",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
     "typescript": "^5.7.2"
   },
   "peerDependencies": {

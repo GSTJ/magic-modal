@@ -27,7 +27,7 @@
     "@types/react": "^19.3.1",
     "magic-oxfmt-config": "^1.2.0",
     "magic-tsconfig": "^1.2.0",
-    "oxfmt": "0.79.0",
+    "oxfmt": "0.80.0",
     "typescript": "^5.7.2"
   }
 }
