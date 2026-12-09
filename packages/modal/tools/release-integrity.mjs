@@ -148,10 +148,15 @@ const hasGitHubRelease = async (tag) => {
   // GitHub owns this value in Actions. The fallback keeps local checks useful.
   // eslint-disable-next-line no-restricted-properties
   const repository = process.env.GITHUB_REPOSITORY ?? "GSTJ/magic-modal";
+  // eslint-disable-next-line no-restricted-properties
+  const token = process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN;
   const response = await fetch(
     `https://api.github.com/repos/${repository}/releases/tags/${encodeURIComponent(tag)}`,
     {
-      headers: { accept: "application/vnd.github+json" },
+      headers: {
+        accept: "application/vnd.github+json",
+        ...(token ? { authorization: `Bearer ${token}` } : {}),
+      },
       signal: AbortSignal.timeout(15_000),
     },
   );
