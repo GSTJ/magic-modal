@@ -85,6 +85,8 @@ allowBuilds:
 minimumReleaseAge: 20160
 
 minimumReleaseAgeExclude:
+  - magic-oxlint-config@3.0.2
+  - magic-oxlint-plugin@1.2.6
   # Security fixes for GHSA-37g9-w4hg-h9qr, GHSA-w73w-hhm4-q25p and GHSA-6jpm-p5cq-9q44. Remove after 2026-12-16.
   - "ws@7.5.14"
   - "ws@8.23.0"
