@@ -39,10 +39,10 @@
     "@babel/core": "^7.20.0",
     "expo-doctor": "1.20.1",
     "magic-oxfmt-config": "^1.2.0",
-    "magic-oxlint-config": "^1.2.0",
+    "magic-oxlint-config": "^3.0.2",
     "magic-tsconfig": "^1.2.0",
     "oxfmt": "0.60.0",
-    "oxlint": "1.75.0"
+    "oxlint": "1.83.0"
   },
   "expo": {
     "doctor": {
