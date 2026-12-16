@@ -7,6 +7,7 @@ nodeLinker: hoisted
 dedupeDirectDeps: true
 
 overrides:
+  "semver@>=7 <7.8.6": "7.8.6" # GHSA-rfgr-cjwv-66j6
   "ws@7": "7.5.14"
   "ws@8": "8.23.0"
   "terser@5": "5.51.4"
