@@ -7,6 +7,7 @@ nodeLinker: hoisted
 dedupeDirectDeps: true
 
 overrides:
+  "parse5@>=7 <8.1.1": "8.1.1" # GHSA-wp8c-jm64-5g84
   "semver@>=7 <7.8.6": "7.8.6" # GHSA-rfgr-cjwv-66j6
   "ws@7": "7.5.14"
   "ws@8": "8.23.0"
