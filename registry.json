@@ -9,7 +9,7 @@
       "title": "Magic Modal Dialog",
       "description": "A typed Expo and React Native dialog surface with accessible semantics and backdrop cancellation.",
       "author": "Gabriel Taveira <gabrielstaveira@gmail.com>",
-      "dependencies": ["magic-modal@^9.1.0"],
+      "dependencies": ["magic-modal@^10.0.0"],
       "files": [
         {
           "path": "registry/magic-modal.tsx",
