@@ -3,6 +3,17 @@
   "extends": ["github>GSTJ/magic"],
   "packageRules": [
     {
+      "description": "Upgrade these majors with magic-docs. Fumadocs 17 removes the Markdown renderer that magic-docs imports and the search hooks we use. MDX 16 drops the CLI our typecheck runs (#636).",
+      "matchFileNames": ["apps/docs/package.json"],
+      "matchPackageNames": [
+        "fumadocs-core",
+        "@fumadocs/base-ui",
+        "fumadocs-mdx",
+        "fumadocs-typescript"
+      ],
+      "allowedVersions": "{{major}}.x"
+    },
+    {
       "description": "The example app's runtime versions are dictated by the installed Expo SDK, and expo-doctor fails the build when they drift. The shared preset names the usual suspects; this widens it to everything the example app declares. Refresh the lockfile inside the declared ranges, never widen them. SDK jumps are done by hand.",
       "matchFileNames": ["examples/kitchen-sink/package.json"],
       "matchDepTypes": ["dependencies", "devDependencies"],
