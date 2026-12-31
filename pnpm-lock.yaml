@@ -195,7 +195,7 @@ overrides:
   body-parser: 2.4.0
   minimatch@>=9: 11.0.25
   glob@<9: file:tools/vendor/glob
-  glob@>=9: 14.0.6
+  glob@>=9: 14.0.9
   cross-spawn@<7: 6.0.10
   cross-spawn@>=7: 7.1.2
   zod: 4.6.7
@@ -6357,8 +6357,8 @@ packages:
   glob-to-regexp@0.4.1:
     resolution: {integrity: sha512-lkX1HJXwyMcprw/5YUZc2s7DrpAiHB21/V+E1rHUrVNokkvB6bqMzT0VfV6/86ZNabt1k14YOIaT7nDvOX3Iiw==}
 
-  glob@14.0.6:
-    resolution: {integrity: sha512-OwXjVP2svY5EyLY75Vek96C8qK43gqrt4xsZ+qSILdnaEiJPXkd62mcfUSNx/TQErQRdu5uM5kF67sfONragKw==}
+  glob@14.0.9:
+    resolution: {integrity: sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==}
     engines: {node: 18 || 20 || >=22}
 
   global-directory@5.0.0:
@@ -10548,7 +10548,7 @@ snapshots:
       expo-server: 55.0.12
       fetch-nodeshim: 0.4.10
       getenv: 2.0.0
-      glob: 14.0.6
+      glob: 14.0.9
       lan-network: 0.2.1
       multitars: 1.0.2
       node-forge: 1.5.0
@@ -10599,7 +10599,7 @@ snapshots:
       chalk: 4.1.2
       debug: 4.4.3(supports-color@8.1.1)
       getenv: 2.0.0
-      glob: 14.0.6
+      glob: 14.0.9
       resolve-from: 5.0.0
       semver: 7.8.6
       slugify: 1.6.9
@@ -10618,7 +10618,7 @@ snapshots:
       '@expo/require-utils': 55.0.8(supports-color@8.1.1)(typescript@5.9.3)
       deepmerge: '@magic-modal/deepmerge@file:tools/vendor/deepmerge'
       getenv: 2.0.0
-      glob: 14.0.6
+      glob: 14.0.9
       resolve-workspace-root: 2.0.1
       semver: 7.8.6
       slugify: 1.6.9
@@ -10672,7 +10672,7 @@ snapshots:
       chalk: 4.1.2
       debug: 4.4.3(supports-color@8.1.1)
       getenv: 2.0.0
-      glob: 14.0.6
+      glob: 14.0.9
       ignore: 5.3.2
       minimatch: 11.0.25
       resolve-from: 5.0.0
@@ -10742,7 +10742,7 @@ snapshots:
       chalk: 4.1.2
       debug: 4.4.3(supports-color@8.1.1)
       getenv: 2.0.0
-      glob: 14.0.6
+      glob: 14.0.9
       hermes-parser: 0.32.1
       jsc-safe-url: 0.2.4
       lightningcss: 1.33.0
@@ -11409,7 +11409,7 @@ snapshots:
 
   '@magic-modal/glob-compat@file:tools/vendor/glob':
     dependencies:
-      glob: 14.0.6
+      glob: 14.0.9
 
   '@magic-modal/minimatch-compat@file:tools/vendor/minimatch':
     dependencies:
@@ -15322,7 +15322,7 @@ snapshots:
 
   glob-to-regexp@0.4.1: {}
 
-  glob@14.0.6:
+  glob@14.0.9:
     dependencies:
       minimatch: 11.0.25
       minipass: 7.1.3
